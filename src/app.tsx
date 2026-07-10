@@ -1,7 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { AlertCircle, CheckCircle2, ChevronDown, Globe, Loader2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
-import { LanguageSelector } from "./components/LanguageSelector";
+import { LanguageSelector } from "./components/language-selector";
 
 const LANGUAGES: Record<string, string> = {
   de: "Deutsch",
