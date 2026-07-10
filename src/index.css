@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --color-border: hsl(217 33% 17%);
+  --color-input: hsl(217 33% 17%);
+  --color-ring: hsl(43 68% 58%);
+  --color-background: hsl(222 47% 7%);
+  --color-foreground: hsl(210 40% 98%);
+  --color-card: hsl(222 47% 10%);
+  --color-card-foreground: hsl(210 40% 98%);
+  --color-popover: hsl(222 47% 10%);
+  --color-popover-foreground: hsl(210 40% 98%);
+  --color-primary: hsl(43 68% 58%);
+  --color-primary-foreground: hsl(222 47% 7%);
+  --color-secondary: hsl(217 33% 17%);
+  --color-secondary-foreground: hsl(210 40% 98%);
+  --color-muted: hsl(217 33% 17%);
+  --color-muted-foreground: hsl(215 20% 65%);
+  --color-accent: hsl(217 33% 17%);
+  --color-accent-foreground: hsl(210 40% 98%);
+  --color-destructive: hsl(0 63% 31%);
+  --color-destructive-foreground: hsl(210 40% 98%);
+
+  --color-palworld-gold: #d4a853;
+  --color-palworld-gold-light: #f0d48a;
+  --color-palworld-gold-dark: #a67c2e;
+  --color-palworld-cyan: #4fc3f7;
+  --color-palworld-cyan-dark: #0288d1;
+  --color-palworld-dark-bg: #0a0e1a;
+  --color-palworld-dark-panel: #111827;
+  --color-palworld-dark-border: #1e293b;
+
+  --radius-radius: 0.75rem;
+
+  --animate-glow-pulse: glow-pulse 2s ease-in-out infinite;
+  --animate-fade-in: fade-in 0.5s ease-out;
+  --animate-spin-slow: spin-slow 3s linear infinite;
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(212, 168, 83, 0.3), 0 0 10px rgba(212, 168, 83, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(212, 168, 83, 0.5), 0 0 30px rgba(212, 168, 83, 0.3);
+  }
+}
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes spin-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(217 33% 17%);
+  }
+
+  body {
+    background-color: hsl(222 47% 7%);
+    color: hsl(210 40% 98%);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-fontsmoothing: grayscale;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(17, 24, 39, 0.5);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(212, 168, 83, 0.3);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 168, 83, 0.5);
+  }
+
+  ::selection {
+    background: rgba(212, 168, 83, 0.3);
+    color: #f0d48a;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: linear-gradient(180deg, rgba(17, 24, 39, 0.95) 0%, rgba(10, 14, 26, 0.98) 100%);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(30, 41, 59, 0.5);
+    border-radius: 0.75rem;
+  }
+
+  .glow-border {
+    position: relative;
+  }
+
+  .glow-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0.75rem;
+    z-index: -10;
+    box-shadow: 0 0 15px rgba(212, 168, 83, 0.15), 0 0 30px rgba(212, 168, 83, 0.1);
+  }
+
+  .gold-text-gradient {
+    background: linear-gradient(135deg, #d4a853 0%, #f0d48a 50%, #a67c2e 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .btn-apply {
+    position: relative;
+    overflow: hidden;
+    transition: all 300ms ease-out;
+    background: linear-gradient(135deg, #d4a853 0%, #f0d48a 50%, #a67c2e 100%);
+    color: #0a0e1a;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.5rem;
+  }
+
+  .btn-apply:hover:not(:disabled) {
+    box-shadow: 0 0 20px rgba(212, 168, 83, 0.4);
+    transform: scale(1.02);
+  }
+
+  .btn-apply:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  .btn-apply::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 300ms;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  }
+
+  .btn-apply:hover::before {
+    opacity: 1;
+  }
+
+  .btn-apply:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-apply:disabled:hover {
+    transform: scale(1);
+    box-shadow: none;
+  }
+}
