@@ -38,6 +38,26 @@ jobs:
         with:
           tagName: ${{ github.ref_name }}
           releaseName: "Palworld Language Switcher ${{ github.ref_name }}"
-          releaseBody: "See the assets below to download and install."
+          releaseBody: |
+            **Palworld Language Switcher** changes the language of Palworld on **Xbox / PC Game Pass (Microsoft Store)**, which has no in-game language option.
+
+            ### ⬇️ Download
+
+            Grab the **`..._x64-setup.exe`** installer from the **Assets** list below and run it.
+
+            > Windows may show a "Windows protected your PC" SmartScreen warning because the app is not code-signed. Click **More info → Run anyway**. Requires Windows 10/11; the WebView2 runtime installs automatically if missing.
+
+            ### 🚀 How to use
+
+            1. **Fully close Palworld** — it must not be running.
+            2. Open **Palworld Language Switcher**.
+            3. Pick your language and click **Apply**.
+            4. **Launch Palworld** normally — it starts in the new language.
+
+            Behind the scenes it just edits the `Culture` value in `%localappdata%\Pal\Saved\Config\WinGDK\Engine.ini`.
+
+            ### ⚠️ Disclaimer
+
+            Unofficial, fan-made tool. **Not affiliated with or endorsed by Pocketpair, Inc.** or Palworld. It only edits the single config file above — no game files, memory, or network changes.
           releaseDraft: true
           prerelease: false
